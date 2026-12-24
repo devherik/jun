@@ -200,7 +200,7 @@ void main() {
         .daemonBinaryCandidates();
     expect(
       dev,
-      contains('../jun-harness/bin/${SidecarProcessManager.daemonBinaryName}'),
+      contains('../harness/bin/${SidecarProcessManager.daemonBinaryName}'),
     );
   });
 

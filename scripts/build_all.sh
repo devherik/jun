@@ -1,24 +1,28 @@
 #!/usr/bin/env bash
-# Builds the Go daemon and the Flutter desktop client for the host OS and packages them together.
+# Copyright 2026 Herik Colares (Olive Labs)
+# SPDX-License-Identifier: Apache-2.0
+#
+# Builds the Go daemon (harness/) and the Flutter desktop client (client/) for the host OS
+# and packages them together into dist/.
 #
 # Flutter cannot cross-compile desktop apps, so each OS runs this script on its own runner
 # (see .github/workflows/release.yml). The daemon goes next to the client executable, which is
 # the only place a release build looks for it (SidecarProcessManager.daemonBinaryCandidates).
 #
 # Usage: scripts/build_all.sh [--skip-tests]
-# Env:   HARNESS_DIR  path to the jun-harness checkout (default: ../jun-harness)
-#        VERSION      release label used in the archive name (default: version from pubspec.yaml)
+# Env:   VERSION      release label used in the archive name (default: version from client/pubspec.yaml)
 #        DIST_DIR     output directory (default: dist)
 set -euo pipefail
 
-CLIENT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-HARNESS_DIR="$(cd "${HARNESS_DIR:-$CLIENT_DIR/../jun-harness}" 2>/dev/null && pwd)" || {
-  echo "error: jun-harness checkout not found; set HARNESS_DIR" >&2
-  exit 1
-}
-DIST_DIR="${DIST_DIR:-$CLIENT_DIR/dist}"
+REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+HARNESS_DIR="${HARNESS_DIR:-$REPO_ROOT/harness}"
+CLIENT_DIR="${CLIENT_DIR:-$REPO_ROOT/client}"
+DIST_DIR="${DIST_DIR:-$REPO_ROOT/dist}"
 RUN_TESTS=1
 [[ "${1:-}" == "--skip-tests" ]] && RUN_TESTS=0
+
+[[ -d "$HARNESS_DIR" ]] || { echo "error: harness directory not found: $HARNESS_DIR" >&2; exit 1; }
+[[ -d "$CLIENT_DIR" ]]  || { echo "error: client directory not found: $CLIENT_DIR" >&2; exit 1; }
 
 VERSION="${VERSION:-$(sed -n 's/^version: *\([0-9][^+ ]*\).*/\1/p' "$CLIENT_DIR/pubspec.yaml" | head -n1)}"
 [[ -n "$VERSION" ]] || { echo "error: could not determine version" >&2; exit 1; }
@@ -36,13 +40,13 @@ case "$(uname -m)" in
 esac
 NAME="jun-${VERSION}-${OS}-${ARCH}"
 
-echo "==> Building $NAME (harness: $HARNESS_DIR)"
+echo "==> Building $NAME (repo: $REPO_ROOT)"
 rm -rf "$DIST_DIR"
 mkdir -p "$DIST_DIR/stage"
 
 if [[ $RUN_TESTS -eq 1 ]]; then
   echo "==> Tests"
-  (cd "$HARNESS_DIR" && go test ./...)
+  (cd "$HARNESS_DIR" && go test -race ./...)
   (cd "$CLIENT_DIR" && flutter test)
 fi
 
@@ -56,10 +60,9 @@ flutter pub get
 flutter build "$OS" --release
 
 case "$OS" in
-  linux)   BUNDLE="$CLIENT_DIR/build/linux/$ARCH/release/bundle";    EXE_DIR="$BUNDLE" ;;
-  macos)   BUNDLE="$CLIENT_DIR/build/macos/Build/Products/Release/jun_client.app"
-           EXE_DIR="$BUNDLE/Contents/MacOS" ;;
-  windows) BUNDLE="$CLIENT_DIR/build/windows/$ARCH/runner/Release"; EXE_DIR="$BUNDLE" ;;
+  linux)   BUNDLE="$CLIENT_DIR/build/linux/$ARCH/release/bundle" ;;
+  macos)   BUNDLE="$CLIENT_DIR/build/macos/Build/Products/Release/jun_client.app" ;;
+  windows) BUNDLE="$CLIENT_DIR/build/windows/$ARCH/runner/Release" ;;
 esac
 [[ -d "$BUNDLE" ]] || { echo "error: expected bundle not found: $BUNDLE" >&2; exit 1; }
 
@@ -75,7 +78,7 @@ else
 fi
 cp "$DIST_DIR/$DAEMON" "$INNER/$DAEMON"
 chmod +x "$INNER/$DAEMON"
-cp "$CLIENT_DIR/LICENSE" "$CLIENT_DIR/NOTICE" "$ROOT/"
+cp "$REPO_ROOT/LICENSE" "$REPO_ROOT/NOTICE" "$ROOT/"
 
 case "$OS" in
   linux)

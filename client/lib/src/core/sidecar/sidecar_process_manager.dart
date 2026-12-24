@@ -56,10 +56,10 @@ class SidecarProcessManager {
     final name = daemonBinaryName;
     return [
       if (config.devMode) ...[
-        // The daemon checkout next to this one, from `flutter run` in jun_client.
-        '../jun-harness/bin/$name',
-        '../../jun-harness/bin/$name',
-        'jun-harness/bin/$name',
+        // The daemon directory beside client/ when running `flutter run` in client/.
+        '../harness/bin/$name',
+        '../../harness/bin/$name',
+        'harness/bin/$name',
       ],
       '$exeDir/$name',
       '$exeDir/data/flutter_assets/bin/$name',
