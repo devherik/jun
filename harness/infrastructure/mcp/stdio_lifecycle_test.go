@@ -11,8 +11,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/devherik/jun-harness/core/domain"
-	"github.com/devherik/jun-harness/infrastructure/mcp"
+	"github.com/devherik/jun/harness/core/domain"
+	"github.com/devherik/jun/harness/infrastructure/mcp"
 )
 
 // lifecycleMockServer answers initialize/tools/list/tools/call; the "crash" tool makes it exit,

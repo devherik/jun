@@ -7,7 +7,7 @@ import (
 	"context"
 	"testing"
 
-	"github.com/devherik/jun-harness/infrastructure/persistence/sqlite"
+	"github.com/devherik/jun/harness/infrastructure/persistence/sqlite"
 )
 
 func TestRAGRepository(t *testing.T) {

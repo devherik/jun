@@ -7,7 +7,7 @@ import (
 	"errors"
 	"testing"
 
-	"github.com/devherik/jun-harness/core/domain"
+	"github.com/devherik/jun/harness/core/domain"
 )
 
 func TestIsCommandAllowlisted(t *testing.T) {

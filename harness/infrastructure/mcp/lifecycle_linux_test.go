@@ -16,7 +16,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/devherik/jun-harness/infrastructure/mcp"
+	"github.com/devherik/jun/harness/infrastructure/mcp"
 )
 
 func TestPrepareCmdSysProcAttr_Linux(t *testing.T) {

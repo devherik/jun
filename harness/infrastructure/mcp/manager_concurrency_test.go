@@ -9,8 +9,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/devherik/jun-harness/core/domain"
-	"github.com/devherik/jun-harness/infrastructure/mcp"
+	"github.com/devherik/jun/harness/core/domain"
+	"github.com/devherik/jun/harness/infrastructure/mcp"
 )
 
 // silentServer never answers the MCP handshake (sleep ignores its stdin).

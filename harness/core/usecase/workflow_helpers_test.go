@@ -6,7 +6,7 @@ package usecase_test
 import (
 	"testing"
 
-	"github.com/devherik/jun-harness/core/usecase"
+	"github.com/devherik/jun/harness/core/usecase"
 )
 
 func mustNewWorkflow(t *testing.T, deps usecase.WorkflowDeps) *usecase.ExecuteAgentWorkflowUseCase {

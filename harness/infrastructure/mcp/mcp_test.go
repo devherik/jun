@@ -15,8 +15,8 @@ import (
 	"slices"
 	"testing"
 
-	"github.com/devherik/jun-harness/core/domain"
-	"github.com/devherik/jun-harness/infrastructure/mcp"
+	"github.com/devherik/jun/harness/core/domain"
+	"github.com/devherik/jun/harness/infrastructure/mcp"
 )
 
 func TestStdioClient_Execute(t *testing.T) {

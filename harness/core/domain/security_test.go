@@ -6,7 +6,7 @@ package domain_test
 import (
 	"testing"
 
-	"github.com/devherik/jun-harness/core/domain"
+	"github.com/devherik/jun/harness/core/domain"
 )
 
 func TestDefaultSecuritySettings(t *testing.T) {

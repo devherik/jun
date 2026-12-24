@@ -10,7 +10,7 @@ import (
 	"net/url"
 	"strings"
 
-	"github.com/devherik/jun-harness/core/domain"
+	"github.com/devherik/jun/harness/core/domain"
 )
 
 // ManageMCPServerUseCase coordinates CRUD operations, runtime process lifecycles, and configuration synchronization for MCP servers.

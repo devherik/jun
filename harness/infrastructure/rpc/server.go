@@ -6,8 +6,8 @@ package rpc
 import (
 	"context"
 
-	"github.com/devherik/jun-harness/core/usecase"
-	"github.com/devherik/jun-harness/infrastructure/rpc/pb"
+	"github.com/devherik/jun/harness/core/usecase"
+	"github.com/devherik/jun/harness/infrastructure/rpc/pb"
 )
 
 // Server implements the generated pb.DaemonServiceServer interface by composing domain-specific sub-handlers.

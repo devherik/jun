@@ -12,8 +12,8 @@ import (
 	"sync"
 	"time"
 
-	"github.com/devherik/jun-harness/core/domain"
-	"github.com/devherik/jun-harness/core/usecase"
+	"github.com/devherik/jun/harness/core/domain"
+	"github.com/devherik/jun/harness/core/usecase"
 )
 
 // NewDefaultHTTPClient creates an http.Client configured with resilient timeouts and connection pooling.

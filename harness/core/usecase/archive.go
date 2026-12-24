@@ -10,7 +10,7 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/devherik/jun-harness/core/domain"
+	"github.com/devherik/jun/harness/core/domain"
 )
 
 // ArchiveRequest represents the request payload to archive a session.

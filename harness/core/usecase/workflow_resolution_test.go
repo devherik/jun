@@ -7,8 +7,8 @@ import (
 	"context"
 	"testing"
 
-	"github.com/devherik/jun-harness/core/domain"
-	"github.com/devherik/jun-harness/core/usecase"
+	"github.com/devherik/jun/harness/core/domain"
+	"github.com/devherik/jun/harness/core/usecase"
 )
 
 type resolutionCase struct {

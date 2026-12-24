@@ -15,8 +15,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/devherik/jun-harness/core/domain"
-	"github.com/devherik/jun-harness/core/usecase"
+	"github.com/devherik/jun/harness/core/domain"
+	"github.com/devherik/jun/harness/core/usecase"
 )
 
 // OllamaMessage represents a chat message formatted for the Ollama /api/chat endpoint.

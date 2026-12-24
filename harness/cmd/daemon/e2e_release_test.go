@@ -22,8 +22,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/devherik/jun-harness/infrastructure/persistence/sqlite"
-	"github.com/devherik/jun-harness/infrastructure/rpc/pb"
+	"github.com/devherik/jun/harness/infrastructure/persistence/sqlite"
+	"github.com/devherik/jun/harness/infrastructure/rpc/pb"
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/credentials/insecure"

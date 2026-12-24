@@ -8,8 +8,8 @@ import (
 
 	"google.golang.org/grpc"
 
-	"github.com/devherik/jun-harness/core/domain"
-	"github.com/devherik/jun-harness/infrastructure/rpc/pb"
+	"github.com/devherik/jun/harness/core/domain"
+	"github.com/devherik/jun/harness/infrastructure/rpc/pb"
 )
 
 // recordingServerStream captures sent workflow events; the embedded ServerStream is nil because

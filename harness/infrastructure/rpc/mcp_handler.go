@@ -7,9 +7,9 @@ import (
 	"context"
 	"encoding/json"
 
-	"github.com/devherik/jun-harness/core/domain"
-	"github.com/devherik/jun-harness/core/usecase"
-	"github.com/devherik/jun-harness/infrastructure/rpc/pb"
+	"github.com/devherik/jun/harness/core/domain"
+	"github.com/devherik/jun/harness/core/usecase"
+	"github.com/devherik/jun/harness/infrastructure/rpc/pb"
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
 )

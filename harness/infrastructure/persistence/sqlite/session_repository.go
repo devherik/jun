@@ -9,7 +9,7 @@ import (
 	"errors"
 	"fmt"
 
-	"github.com/devherik/jun-harness/core/domain"
+	"github.com/devherik/jun/harness/core/domain"
 )
 
 // SessionRepository implements the usecase.SessionRepository interface using SQLite.

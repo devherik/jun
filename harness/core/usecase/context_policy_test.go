@@ -8,8 +8,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/devherik/jun-harness/core/domain"
-	"github.com/devherik/jun-harness/core/usecase"
+	"github.com/devherik/jun/harness/core/domain"
+	"github.com/devherik/jun/harness/core/usecase"
 )
 
 func TestContextPolicy_SanitizeHistory_ActiveTurnToolTruncation(t *testing.T) {

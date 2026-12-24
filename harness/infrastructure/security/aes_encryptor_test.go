@@ -16,7 +16,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/devherik/jun-harness/core/usecase"
+	"github.com/devherik/jun/harness/core/usecase"
 )
 
 const testAAD = "llm_provider:test-id"

@@ -9,7 +9,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/devherik/jun-harness/core/domain"
+	"github.com/devherik/jun/harness/core/domain"
 )
 
 func TestToolCall_FormatAndParseContent_RoundTrip(t *testing.T) {

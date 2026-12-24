@@ -9,7 +9,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/devherik/jun-harness/infrastructure/rpc"
+	"github.com/devherik/jun/harness/infrastructure/rpc"
 )
 
 func TestApprovalRegistry_VerdictBeforeWaitIsNotLost(t *testing.T) {

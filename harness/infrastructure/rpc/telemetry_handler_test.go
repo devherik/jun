@@ -8,9 +8,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/devherik/jun-harness/core/domain"
-	"github.com/devherik/jun-harness/infrastructure/rpc"
-	"github.com/devherik/jun-harness/infrastructure/rpc/pb"
+	"github.com/devherik/jun/harness/core/domain"
+	"github.com/devherik/jun/harness/infrastructure/rpc"
+	"github.com/devherik/jun/harness/infrastructure/rpc/pb"
 )
 
 type mockTelemetryRepoForHandler struct {

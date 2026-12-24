@@ -11,8 +11,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/devherik/jun-harness/core/domain"
-	"github.com/devherik/jun-harness/infrastructure/tools"
+	"github.com/devherik/jun/harness/core/domain"
+	"github.com/devherik/jun/harness/infrastructure/tools"
 )
 
 func TestStandardExecutor_FilesystemOperations(t *testing.T) {

@@ -11,8 +11,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/devherik/jun-harness/core/domain"
-	"github.com/devherik/jun-harness/infrastructure/tools"
+	"github.com/devherik/jun/harness/core/domain"
+	"github.com/devherik/jun/harness/infrastructure/tools"
 )
 
 func freeSettings(t *testing.T) *domain.SecuritySettings {

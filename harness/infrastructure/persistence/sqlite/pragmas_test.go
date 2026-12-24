@@ -7,7 +7,7 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/devherik/jun-harness/infrastructure/persistence/sqlite"
+	"github.com/devherik/jun/harness/infrastructure/persistence/sqlite"
 )
 
 // The pool may replace its connection at any time (idle timeout, driver.ErrBadConn); a fresh

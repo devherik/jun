@@ -19,7 +19,7 @@ import (
 	"runtime"
 	"strings"
 
-	"github.com/devherik/jun-harness/core/usecase"
+	"github.com/devherik/jun/harness/core/usecase"
 )
 
 const (

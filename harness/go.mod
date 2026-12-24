@@ -1,4 +1,4 @@
-module github.com/devherik/jun-harness
+module github.com/devherik/jun/harness
 
 go 1.27.5
 

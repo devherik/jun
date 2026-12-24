@@ -12,8 +12,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/devherik/jun-harness/core/domain"
-	"github.com/devherik/jun-harness/infrastructure/mcp"
+	"github.com/devherik/jun/harness/core/domain"
+	"github.com/devherik/jun/harness/infrastructure/mcp"
 )
 
 func sseServerSending(endpoint string) *httptest.Server {

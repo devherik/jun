@@ -7,7 +7,7 @@ import (
 	"context"
 	"errors"
 
-	"github.com/devherik/jun-harness/core/domain"
+	"github.com/devherik/jun/harness/core/domain"
 )
 
 // MessageRepository persists and retrieves immutable conversation messages.

@@ -10,8 +10,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/devherik/jun-harness/core/domain"
-	"github.com/devherik/jun-harness/infrastructure/persistence/sqlite"
+	"github.com/devherik/jun/harness/core/domain"
+	"github.com/devherik/jun/harness/infrastructure/persistence/sqlite"
 )
 
 // legacySchema is the subset of the pre-versioning schema (user_version 0) that the migrations

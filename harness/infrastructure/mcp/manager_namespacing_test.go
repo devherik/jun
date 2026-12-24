@@ -8,8 +8,8 @@ import (
 	"slices"
 	"testing"
 
-	"github.com/devherik/jun-harness/core/domain"
-	"github.com/devherik/jun-harness/infrastructure/mcp"
+	"github.com/devherik/jun/harness/core/domain"
+	"github.com/devherik/jun/harness/infrastructure/mcp"
 )
 
 // TestServerManager_ToolCollisionNamespacingAndStopIsolation verifies IMP-5 and IMP-7:

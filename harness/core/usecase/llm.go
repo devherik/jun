@@ -11,7 +11,7 @@ import (
 	"io"
 	"strings"
 
-	"github.com/devherik/jun-harness/core/domain"
+	"github.com/devherik/jun/harness/core/domain"
 )
 
 const apiKeyMaskChar = "•"

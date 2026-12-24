@@ -8,7 +8,7 @@ import (
 	"errors"
 	"strings"
 
-	"github.com/devherik/jun-harness/core/domain"
+	"github.com/devherik/jun/harness/core/domain"
 )
 
 // RAGSearcher defines the search capability against indexed document chunks.

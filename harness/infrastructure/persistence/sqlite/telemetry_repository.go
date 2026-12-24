@@ -9,7 +9,7 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/devherik/jun-harness/core/domain"
+	"github.com/devherik/jun/harness/core/domain"
 )
 
 // TelemetryRepository implements the usecase.TelemetryRepository interface using SQLite.

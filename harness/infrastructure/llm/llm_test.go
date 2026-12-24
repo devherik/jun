@@ -15,9 +15,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/devherik/jun-harness/core/domain"
-	"github.com/devherik/jun-harness/core/usecase"
-	"github.com/devherik/jun-harness/infrastructure/llm"
+	"github.com/devherik/jun/harness/core/domain"
+	"github.com/devherik/jun/harness/core/usecase"
+	"github.com/devherik/jun/harness/infrastructure/llm"
 )
 
 func TestMapSchemaToGemini(t *testing.T) {

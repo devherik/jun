@@ -13,7 +13,7 @@ import (
 	"regexp"
 	"strings"
 
-	"github.com/devherik/jun-harness/core/domain"
+	"github.com/devherik/jun/harness/core/domain"
 )
 
 // sourceExtensions are the files the audit reads, and the only kinds of file accepted as a

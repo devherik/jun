@@ -7,8 +7,8 @@ import (
 	"context"
 	"errors"
 
-	"github.com/devherik/jun-harness/core/domain"
-	"github.com/devherik/jun-harness/core/usecase"
+	"github.com/devherik/jun/harness/core/domain"
+	"github.com/devherik/jun/harness/core/usecase"
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
 )

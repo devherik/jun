@@ -8,7 +8,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/devherik/jun-harness/core/domain"
+	"github.com/devherik/jun/harness/core/domain"
 )
 
 func TestServerManager_HandshakeHasItsOwnTimeout(t *testing.T) {

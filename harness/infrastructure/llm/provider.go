@@ -6,8 +6,8 @@ package llm
 import (
 	"context"
 
-	"github.com/devherik/jun-harness/core/domain"
-	"github.com/devherik/jun-harness/core/usecase"
+	"github.com/devherik/jun/harness/core/domain"
+	"github.com/devherik/jun/harness/core/usecase"
 )
 
 // Provider represents a decoupled LLM provider implementation (e.g., Gemini, Ollama).

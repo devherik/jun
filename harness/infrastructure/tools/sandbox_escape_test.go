@@ -11,8 +11,8 @@ import (
 	"runtime"
 	"testing"
 
-	"github.com/devherik/jun-harness/core/domain"
-	"github.com/devherik/jun-harness/infrastructure/tools"
+	"github.com/devherik/jun/harness/core/domain"
+	"github.com/devherik/jun/harness/infrastructure/tools"
 )
 
 // newSandbox returns a sandbox directory and a sibling "outside" directory it must never reach.

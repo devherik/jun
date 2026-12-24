@@ -10,7 +10,7 @@ import (
 	"maps"
 	"strings"
 
-	"github.com/devherik/jun-harness/core/domain"
+	"github.com/devherik/jun/harness/core/domain"
 )
 
 type SynchronizeConfigurationUseCase struct {

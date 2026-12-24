@@ -8,8 +8,8 @@ import (
 	"os"
 	"testing"
 
-	"github.com/devherik/jun-harness/core/domain"
-	"github.com/devherik/jun-harness/infrastructure/persistence/sqlite"
+	"github.com/devherik/jun/harness/core/domain"
+	"github.com/devherik/jun/harness/infrastructure/persistence/sqlite"
 )
 
 func TestSecurityRepository(t *testing.T) {

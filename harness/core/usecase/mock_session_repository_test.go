@@ -8,7 +8,7 @@ import (
 	"errors"
 	"sync"
 
-	"github.com/devherik/jun-harness/core/domain"
+	"github.com/devherik/jun/harness/core/domain"
 )
 
 type MockSessionRepository struct {

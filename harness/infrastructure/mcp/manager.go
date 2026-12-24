@@ -12,8 +12,8 @@ import (
 	"sync"
 	"time"
 
-	"github.com/devherik/jun-harness/core/domain"
-	"github.com/devherik/jun-harness/core/usecase"
+	"github.com/devherik/jun/harness/core/domain"
+	"github.com/devherik/jun/harness/core/usecase"
 )
 
 // defaultHandshakeTimeout bounds the MCP initialize/tools-list handshake of a starting server, so a

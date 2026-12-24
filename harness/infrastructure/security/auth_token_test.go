@@ -8,7 +8,7 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/devherik/jun-harness/infrastructure/security"
+	"github.com/devherik/jun/harness/infrastructure/security"
 )
 
 func TestGenerateAuthToken(t *testing.T) {

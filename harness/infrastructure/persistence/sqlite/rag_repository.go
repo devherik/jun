@@ -11,7 +11,7 @@ import (
 	"time"
 	"unicode"
 
-	"github.com/devherik/jun-harness/core/domain"
+	"github.com/devherik/jun/harness/core/domain"
 )
 
 // sanitizeFTS5Query turns free text into an FTS5 query that matches every word literally. Each

@@ -8,7 +8,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/devherik/jun-harness/core/usecase"
+	"github.com/devherik/jun/harness/core/usecase"
 )
 
 // DefaultInactivityTimeout is the maximum duration an LLM streaming response may remain idle

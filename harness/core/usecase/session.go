@@ -12,7 +12,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/devherik/jun-harness/core/domain"
+	"github.com/devherik/jun/harness/core/domain"
 )
 
 // CreateSessionInput holds the parameters required to initialize a chat session.

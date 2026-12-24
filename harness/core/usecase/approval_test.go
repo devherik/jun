@@ -10,8 +10,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/devherik/jun-harness/core/domain"
-	"github.com/devherik/jun-harness/core/usecase"
+	"github.com/devherik/jun/harness/core/domain"
+	"github.com/devherik/jun/harness/core/usecase"
 )
 
 // registrationCheckingStream records whether the approval was registered with the gate at the

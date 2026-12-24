@@ -10,8 +10,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/devherik/jun-harness/core/domain"
-	"github.com/devherik/jun-harness/infrastructure/config"
+	"github.com/devherik/jun/harness/core/domain"
+	"github.com/devherik/jun/harness/infrastructure/config"
 )
 
 func TestFileConfigLoader_AutoGenerateTemplate(t *testing.T) {

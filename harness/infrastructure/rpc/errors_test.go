@@ -8,9 +8,9 @@ import (
 	"errors"
 	"testing"
 
-	"github.com/devherik/jun-harness/core/domain"
-	"github.com/devherik/jun-harness/core/usecase"
-	"github.com/devherik/jun-harness/infrastructure/rpc"
+	"github.com/devherik/jun/harness/core/domain"
+	"github.com/devherik/jun/harness/core/usecase"
+	"github.com/devherik/jun/harness/infrastructure/rpc"
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
 )

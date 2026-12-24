@@ -10,8 +10,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/devherik/jun-harness/core/domain"
-	"github.com/devherik/jun-harness/core/usecase"
+	"github.com/devherik/jun/harness/core/domain"
+	"github.com/devherik/jun/harness/core/usecase"
 )
 
 // nativeToolCase pins down how one tool call is dispatched: which backend runs, what the LLM gets

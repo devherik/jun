@@ -18,8 +18,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/devherik/jun-harness/core/domain"
-	"github.com/devherik/jun-harness/core/usecase"
+	"github.com/devherik/jun/harness/core/domain"
+	"github.com/devherik/jun/harness/core/usecase"
 )
 
 // GeminiResponse represents the raw response structure returned by Gemini's generateContent API.

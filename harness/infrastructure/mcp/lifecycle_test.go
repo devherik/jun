@@ -7,7 +7,7 @@ import (
 	"os/exec"
 	"testing"
 
-	"github.com/devherik/jun-harness/infrastructure/mcp"
+	"github.com/devherik/jun/harness/infrastructure/mcp"
 )
 
 func TestPrepareCmdSysProcAttr_Configured(t *testing.T) {

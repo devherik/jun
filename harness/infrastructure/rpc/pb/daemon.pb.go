@@ -3426,7 +3426,7 @@ const file_daemon_proto_rawDesc = "" +
 	"\x16UpdateSecuritySettings\x12%.daemon.UpdateSecuritySettingsRequest\x1a\x18.daemon.SecuritySettings\x12C\n" +
 	"\x10ListSafeCommands\x12\r.daemon.Empty\x1a .daemon.ListSafeCommandsResponse\x12D\n" +
 	"\x0eAddSafeCommand\x12\x1d.daemon.AddSafeCommandRequest\x1a\x13.daemon.SafeCommand\x12D\n" +
-	"\x11DeleteSafeCommand\x12 .daemon.DeleteSafeCommandRequest\x1a\r.daemon.EmptyB7Z5github.com/devherik/jun-harness/infrastructure/rpc/pbb\x06proto3"
+	"\x11DeleteSafeCommand\x12 .daemon.DeleteSafeCommandRequest\x1a\r.daemon.EmptyB7Z5github.com/devherik/jun/harness/infrastructure/rpc/pbb\x06proto3"
 
 var (
 	file_daemon_proto_rawDescOnce sync.Once

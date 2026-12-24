@@ -12,10 +12,10 @@ import (
 	"testing"
 	"time"
 
-	"github.com/devherik/jun-harness/core/domain"
-	"github.com/devherik/jun-harness/core/usecase"
-	"github.com/devherik/jun-harness/infrastructure/rpc"
-	"github.com/devherik/jun-harness/infrastructure/rpc/pb"
+	"github.com/devherik/jun/harness/core/domain"
+	"github.com/devherik/jun/harness/core/usecase"
+	"github.com/devherik/jun/harness/infrastructure/rpc"
+	"github.com/devherik/jun/harness/infrastructure/rpc/pb"
 
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/codes"
