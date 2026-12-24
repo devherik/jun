@@ -1,0 +1,29 @@
+{
+  "mcp_servers": [
+    {
+      "name": "filesystem",
+      "transport": "STDIO",
+      "execution_path": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-filesystem",
+        "/path/to/allowed/directory"
+      ],
+      "is_active": false
+    }
+  ],
+  "llm_providers": [
+    {
+      "provider": "GEMINI",
+      "api_key": "YOUR_GEMINI_API_KEY_HERE",
+      "base_url": "",
+      "is_active": true
+    },
+    {
+      "provider": "OLLAMA",
+      "api_key": "",
+      "base_url": "http://127.0.0.1:11434",
+      "is_active": false
+    }
+  ]
+}

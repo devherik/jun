@@ -1,6 +1,6 @@
 # Jun Client
 
-The Flutter desktop client for [Jun](https://github.com/devherik/jun-harness), a local-first agent harness. The client is a pure presentation layer: it renders conversations, tool activity and approval prompts, and sends every decision to the Go daemon (`jun-harness`) over gRPC on loopback. It holds no agent logic.
+The Flutter desktop client for [Jun](https://github.com/devherik/jun), a local-first agent harness. The client is a pure presentation layer: it renders conversations, tool activity and approval prompts, and sends every decision to the Go daemon (`../harness/`) over gRPC on loopback. It holds no agent logic.
 
 Targets Linux, macOS and Windows. There is no mobile or web build.
 
@@ -8,18 +8,17 @@ Targets Linux, macOS and Windows. There is no mobile or web build.
 
 ## Quick start
 
-Requirements: Flutter (Dart SDK `^3.12.2`) with desktop support enabled for your OS, and Go 1.26.6+ to build the daemon.
+Requirements: Flutter (Dart SDK `^3.13.0`) with desktop support enabled for your OS, and Go 1.27.5+ to build the daemon.
 
 ```bash
-# the two repositories are expected side by side
-git clone https://github.com/devherik/jun-harness.git
-git clone https://github.com/devherik/jun-client.git
+git clone https://github.com/devherik/jun.git
+cd jun
 
-cd jun-harness && go build -o bin/jun-daemon ./cmd/daemon && cd ..
-cd jun-client && flutter pub get && flutter run -d linux   # or macos / windows
+cd harness && go build -o bin/jun-daemon ./cmd/daemon && cd ..
+cd client && flutter pub get && flutter run -d linux   # or macos / windows
 ```
 
-On launch the client probes `127.0.0.1:50051`. If nothing is listening it starts `../jun-harness/bin/jun-daemon` itself and stops it when you quit. Open **Settings** (`Ctrl/Cmd + ,`) to add a Gemini key or an Ollama endpoint and choose a model.
+On launch the client probes `127.0.0.1:50051`. If nothing is listening it starts `../harness/bin/jun-daemon` itself and stops it when you quit. Open **Settings** (`Ctrl/Cmd + ,`) to add a Gemini key or an Ollama endpoint and choose a model.
 
 ## How it connects to the daemon
 
@@ -110,28 +109,28 @@ Tests use `bloc_test` and `mocktail`, and the test tree mirrors `lib/`. CI (`.gi
 
 ### Regenerating the gRPC stubs
 
-The contract lives in the daemon repository (`jun-harness/infrastructure/rpc/proto/daemon.proto`). After any proto change, regenerate **both** the Go and Dart stubs. For Dart, with `dart pub global activate protoc_plugin` done once:
+The contract lives in `../harness/infrastructure/rpc/proto/daemon.proto`. After any proto change, regenerate **both** the Go and Dart stubs. For Dart, with `dart pub global activate protoc_plugin` done once:
 
 ```bash
-../jun-harness/bin/protoc-install/bin/protoc \
-  --proto_path=../jun-harness/infrastructure/rpc/proto \
+protoc \
+  --proto_path=../harness/infrastructure/rpc/proto \
   --dart_out=grpc:lib/src/core/grpc/generated \
   daemon.proto
 ```
 
 ## Building a release bundle
 
-`scripts/build_all.sh` builds the daemon and the client for the OS it runs on and packages them together. Flutter cannot cross-compile desktop apps, so run it once per platform.
+`../scripts/build_all.sh` builds the daemon and the client for the OS it runs on and packages them together. Flutter cannot cross-compile desktop apps, so run it once per platform.
 
 ```bash
-scripts/build_all.sh                 # runs the Go and Flutter tests first
-scripts/build_all.sh --skip-tests
-HARNESS_DIR=/path/to/jun-harness VERSION=0.2.0 scripts/build_all.sh
+../scripts/build_all.sh                 # runs the Go (-race) and Flutter tests first
+../scripts/build_all.sh --skip-tests
+VERSION=0.2.0 ../scripts/build_all.sh
 ```
 
 It writes `dist/jun-<version>-<os>-<arch>.tar.gz` (Linux) or `.zip` (Windows), plus a `.sha256` file. The daemon is placed next to the client executable, which is the only place a release build looks for it. The daemon is built with `CGO_ENABLED=0` (its SQLite driver is pure Go).
 
-Pushing a `v*` tag runs `.github/workflows/release.yml`, which builds the bundles and creates a pre-release. Running the workflow manually builds and uploads artifacts without releasing. The workflow checks out `devherik/jun-harness` next to this repository; if that repository is private, add a `HARNESS_REPO_TOKEN` secret.
+Pushing a `v*` tag runs `../.github/workflows/release.yml`, which builds the bundles and creates a pre-release. Running the workflow manually builds and uploads artifacts without releasing.
 
 Builds are **unsigned**. Expect a SmartScreen warning on Windows.
 
@@ -157,6 +156,6 @@ Issues and pull requests are welcome. This is a studio project maintained on a b
 
 ## License
 
-Apache License 2.0. See [LICENSE](LICENSE) and [NOTICE](NOTICE).
+Apache License 2.0. See [LICENSE](../LICENSE) and [NOTICE](../NOTICE).
 
 Part of [Olive Labs](https://olivelabs.cloud).

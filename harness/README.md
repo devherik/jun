@@ -1,6 +1,6 @@
 # Jun Harness
 
-A local-first agent harness written in Go. `jun-harness` runs as a sidecar daemon on your machine and owns everything that matters: the ReAct agent loop, LLM calls, [MCP](https://modelcontextprotocol.io) server lifecycles, human-in-the-loop approvals and SQLite persistence. Any client can drive it over gRPC; the reference client is [`jun-client`](https://github.com/devherik/jun-client), a Flutter desktop app.
+A local-first agent harness written in Go. `harness/` runs as a sidecar daemon on your machine and owns everything that matters: the ReAct agent loop, LLM calls, [MCP](https://modelcontextprotocol.io) server lifecycles, human-in-the-loop approvals and SQLite persistence. Any client can drive it over gRPC; the reference client lives in [`../client/`](../client/README.md), a Flutter desktop app.
 
 > **Status: pre-1.0.** The daemon is feature-complete for the MVP and covered by tests, but release packaging is still open (see [Status](#status)). Expect breaking changes to the proto contract until v1.0.
 
@@ -26,11 +26,11 @@ Agent runtimes often give the model broad access and ask the human only when som
 
 ## Quick start
 
-Requirements: Go 1.26.6 or newer.
+Requirements: Go 1.27.5 or newer.
 
 ```bash
-git clone https://github.com/devherik/jun-harness.git
-cd jun-harness
+git clone https://github.com/devherik/jun.git
+cd jun/harness
 go build -o bin/jun-daemon ./cmd/daemon
 ./bin/jun-daemon --dev
 ```
@@ -176,11 +176,11 @@ CI (`.github/workflows/ci.yml`) runs formatting, `go vet`, proto compilation, `g
 
 ### Changing the proto
 
-Any proto change must regenerate both the Go stubs here and the Dart stubs in `jun-client`. `protoc` is expected under `bin/protoc-install`.
+Any proto change must regenerate both the Go stubs here and the Dart stubs in `../client/`. Install `protoc` (`v26.1+`), `protoc-gen-go@v1.36.11`, and `protoc-gen-go-grpc@v1.6.2`:
 
 ```bash
-./bin/protoc-install/bin/protoc \
-  --proto_path=infrastructure/rpc/proto --proto_path=bin/protoc-install/include \
+protoc \
+  --proto_path=infrastructure/rpc/proto \
   --go_out=infrastructure/rpc/pb --go_opt=paths=source_relative \
   --go-grpc_out=infrastructure/rpc/pb --go-grpc_opt=paths=source_relative \
   daemon.proto
@@ -228,6 +228,6 @@ Issues and pull requests are welcome. This is a studio project maintained on a b
 
 ## License
 
-Apache License 2.0. See [LICENSE](LICENSE) and [NOTICE](NOTICE).
+Apache License 2.0. See [LICENSE](../LICENSE) and [NOTICE](../NOTICE).
 
 Part of [Olive Labs](https://olivelabs.cloud).
