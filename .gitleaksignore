@@ -1,0 +1,9 @@
+# Verified synthetic test fixtures in initial monorepo import (zero real secrets)
+49aef44397f4fbe0b9fa687aac3a5cca3be574a7:harness/cmd/daemon/e2e_release_test.go:generic-api-key:259
+49aef44397f4fbe0b9fa687aac3a5cca3be574a7:harness/core/usecase/mcp_server_test.go:generic-api-key:284
+49aef44397f4fbe0b9fa687aac3a5cca3be574a7:harness/core/usecase/llm_test.go:generic-api-key:17
+49aef44397f4fbe0b9fa687aac3a5cca3be574a7:harness/infrastructure/rpc/llm_handler_test.go:generic-api-key:20
+49aef44397f4fbe0b9fa687aac3a5cca3be574a7:harness/infrastructure/rpc/auth_interceptor_test.go:generic-api-key:17
+49aef44397f4fbe0b9fa687aac3a5cca3be574a7:harness/infrastructure/persistence/sqlite/llm_provider_integrity_test.go:generic-api-key:24
+49aef44397f4fbe0b9fa687aac3a5cca3be574a7:harness/infrastructure/persistence/sqlite/llm_provider_integrity_test.go:generic-api-key:25
+49aef44397f4fbe0b9fa687aac3a5cca3be574a7:harness/infrastructure/security/aes_encryptor_test.go:generic-api-key:123

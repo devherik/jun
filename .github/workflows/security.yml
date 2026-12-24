@@ -46,4 +46,4 @@ jobs:
           gitleaks version
 
       - name: Scan full git history
-        run: gitleaks git --redact --verbose --no-banner --config=.gitleaks.toml .
+        run: gitleaks git --redact --verbose --no-banner .
