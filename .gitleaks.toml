@@ -1,0 +1,27 @@
+title = "Jun Gitleaks Configuration"
+
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Synthetic test fixtures in unit/integration tests"
+condition = "AND"
+paths = [
+  '''^harness/.*_test\.go$''',
+  '''^client/test/.*_test\.dart$''',
+]
+regexes = [
+  '''AIzaSy(TESTKEY|GEMINI-key-0000|-new-key-being-typed)''',
+  '''sk-(ant-api-test-key|openai-key-0000)''',
+  '''ghp_1234567890abcdef9876''',
+]
+
+[[allowlists]]
+description = "UI input hint placeholder in MCP settings dialog"
+condition = "AND"
+paths = [
+  '''^client/lib/src/features/chat/presentation/widgets/settings/mcp_server_tab\.dart$''',
+]
+regexes = [
+  '''GITHUB_PERSONAL_ACCESS_TOKEN=ghp_xxx''',
+]
