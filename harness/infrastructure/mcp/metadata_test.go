@@ -64,7 +64,7 @@ func TestStdioClient_PassesConfiguredEnvAndBlocksInjectionVars(t *testing.T) {
 	if err := os.WriteFile(src, []byte(envInspectMockServer), 0600); err != nil {
 		t.Fatal(err)
 	}
-	bin := filepath.Join(dir, "env_server")
+	bin := filepath.Join(dir, testExeName("env_server"))
 	if out, err := exec.Command("go", "build", "-o", bin, src).CombinedOutput(); err != nil {
 		t.Fatalf("build mock server: %v\n%s", err, out)
 	}

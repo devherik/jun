@@ -65,7 +65,8 @@ func TestStandardExecutor_FilesystemOperations(t *testing.T) {
 		t.Errorf("expected ErrSandboxViolation for relative escape, got %v", err)
 	}
 
-	_, err = executor.ReadFile(ctx, "/etc/passwd", sandboxSettings)
+	outsidePath := filepath.Join(filepath.Dir(tempDir), "jun_outside_escape_target.txt")
+	_, err = executor.ReadFile(ctx, outsidePath, sandboxSettings)
 	if !errors.Is(err, domain.ErrSandboxViolation) {
 		t.Errorf("expected ErrSandboxViolation for absolute escape, got %v", err)
 	}
@@ -119,8 +120,9 @@ func TestStandardExecutor_RunCommand(t *testing.T) {
 	}
 
 	// Attempt running in invalid cwd outside sandbox
-	_, err = executor.RunCommand(ctx, "echo test", "/etc", settings)
+	outsideDir := filepath.Dir(tempDir)
+	_, err = executor.RunCommand(ctx, "echo test", outsideDir, settings)
 	if !errors.Is(err, domain.ErrSandboxViolation) {
-		t.Errorf("expected ErrSandboxViolation for cwd /etc, got %v", err)
+		t.Errorf("expected ErrSandboxViolation for cwd %s, got %v", outsideDir, err)
 	}
 }

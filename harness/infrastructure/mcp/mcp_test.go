@@ -106,7 +106,7 @@ func main() {
 		t.Fatalf("failed to write mock server code: %v", err)
 	}
 
-	binPath := filepath.Join(tmpDir, "mock_server")
+	binPath := filepath.Join(tmpDir, testExeName("mock_server"))
 	buildCmd := exec.Command("go", "build", "-o", binPath, srcPath)
 	if err := buildCmd.Run(); err != nil {
 		t.Fatalf("failed to build mock server: %v", err)
@@ -386,7 +386,7 @@ func main() {
 		t.Fatalf("failed to write mock server code: %v", err)
 	}
 
-	binPath := filepath.Join(tmpDir, "math_server")
+	binPath := filepath.Join(tmpDir, testExeName("math_server"))
 	buildCmd := exec.Command("go", "build", "-o", binPath, srcPath)
 	if err := buildCmd.Run(); err != nil {
 		t.Fatalf("failed to build mock server: %v", err)

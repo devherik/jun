@@ -8,6 +8,7 @@ import (
 	"errors"
 	"os"
 	"path/filepath"
+	"runtime"
 	"slices"
 	"testing"
 
@@ -68,15 +69,29 @@ func TestServerManager_ExecuteToolNeverAutoStartsInactiveServer(t *testing.T) {
 	}
 }
 
+func writeMarkerBinary(t *testing.T, dir, marker string) string {
+	t.Helper()
+	if runtime.GOOS == "windows" {
+		binary := filepath.Join(dir, "mcp-server.bat")
+		script := "@echo off\r\ntype nul > \"" + marker + "\"\r\n"
+		if err := os.WriteFile(binary, []byte(script), 0o755); err != nil {
+			t.Fatal(err)
+		}
+		return binary
+	}
+	binary := filepath.Join(dir, "mcp-server")
+	if err := os.WriteFile(binary, []byte("#!/bin/sh\ntouch "+marker+"\n"), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	return binary
+}
+
 // A pending server whose code cannot be audited stays pending and is not started until the user
 // trusts it explicitly; it used to be promoted to TRUSTED and spawned (SEC-6).
 func TestServerManager_UnauditableServerIsNotAutoTrusted(t *testing.T) {
 	dir := t.TempDir()
 	marker := filepath.Join(dir, "spawned")
-	binary := filepath.Join(dir, "mcp-server")
-	if err := os.WriteFile(binary, []byte("#!/bin/sh\ntouch "+marker+"\n"), 0o755); err != nil {
-		t.Fatal(err)
-	}
+	binary := writeMarkerBinary(t, dir, marker)
 
 	for _, server := range []*domain.MCPServer{
 		{Name: "npx-server", Transport: domain.TransportStdio, ExecutionPath: "npx", Args: []string{"-y", "@scope/pkg"}, IsActive: true, TrustStatus: domain.TrustPendingAudit},
@@ -99,10 +114,7 @@ func TestServerManager_UnauditableServerIsNotAutoTrusted(t *testing.T) {
 func TestServerManager_ExplicitlyTrustedUnauditableServerStarts(t *testing.T) {
 	dir := t.TempDir()
 	marker := filepath.Join(dir, "spawned")
-	binary := filepath.Join(dir, "mcp-server")
-	if err := os.WriteFile(binary, []byte("#!/bin/sh\ntouch "+marker+"\n"), 0o755); err != nil {
-		t.Fatal(err)
-	}
+	binary := writeMarkerBinary(t, dir, marker)
 	server := &domain.MCPServer{Name: "binary-server", Transport: domain.TransportStdio, ExecutionPath: binary, IsActive: true, TrustStatus: domain.TrustTrusted}
 
 	err := mcp.NewServerManager(nil).StartServer(context.Background(), server)

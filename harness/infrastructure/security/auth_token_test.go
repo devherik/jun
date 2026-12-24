@@ -6,6 +6,7 @@ package security_test
 import (
 	"os"
 	"path/filepath"
+	"runtime"
 	"testing"
 
 	"github.com/devherik/jun/harness/infrastructure/security"
@@ -43,12 +44,14 @@ func TestWriteAuthToken(t *testing.T) {
 		t.Errorf("expected token file to be replaced, got %q", data)
 	}
 
-	info, err := os.Stat(path)
-	if err != nil {
-		t.Fatalf("failed to stat token file: %v", err)
-	}
-	if perm := info.Mode().Perm(); perm != 0600 {
-		t.Errorf("expected permissions 0600, got %o", perm)
+	if runtime.GOOS != "windows" {
+		info, err := os.Stat(path)
+		if err != nil {
+			t.Fatalf("failed to stat token file: %v", err)
+		}
+		if perm := info.Mode().Perm(); perm != 0600 {
+			t.Errorf("expected permissions 0600, got %o", perm)
+		}
 	}
 
 	leftovers, _ := filepath.Glob(filepath.Join(filepath.Dir(path), "*.tmp"))

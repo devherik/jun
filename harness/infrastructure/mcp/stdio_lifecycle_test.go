@@ -8,6 +8,7 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
+	"runtime"
 	"testing"
 	"time"
 
@@ -68,6 +69,13 @@ func main() {
 }
 `
 
+func testExeName(name string) string {
+	if runtime.GOOS == "windows" {
+		return name + ".exe"
+	}
+	return name
+}
+
 func buildLifecycleMockServer(t *testing.T) string {
 	t.Helper()
 	dir := t.TempDir()
@@ -75,7 +83,7 @@ func buildLifecycleMockServer(t *testing.T) string {
 	if err := os.WriteFile(src, []byte(lifecycleMockServer), 0600); err != nil {
 		t.Fatal(err)
 	}
-	bin := filepath.Join(dir, "lifecycle_server")
+	bin := filepath.Join(dir, testExeName("lifecycle_server"))
 	if out, err := exec.Command("go", "build", "-o", bin, src).CombinedOutput(); err != nil {
 		t.Fatalf("failed to build mock server: %v\n%s", err, out)
 	}
