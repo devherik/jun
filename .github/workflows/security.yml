@@ -1,0 +1,44 @@
+name: Security Guards
+
+on:
+  push:
+    branches: [ main, development ]
+  pull_request:
+    branches: [ main, development ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  forbidden-files:
+    name: Forbidden Files Check (IMP-13)
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Reject tracked databases, secrets, or binaries
+        run: |
+          MATCHES=$(git ls-files | grep -E '\.db($|-)|\.env($|\.)|(^|/)config\.json$|(^|/)bin/(daemon|jun-daemon)$|protoc-install|\.pem$|\.key$' || true)
+          if [ -n "$MATCHES" ]; then
+            echo "ERROR: Forbidden runtime/secret files are tracked in git:"
+            echo "$MATCHES"
+            exit 1
+          fi
+
+  secrets-scan:
+    name: Secret Scan (gitleaks)
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout full history
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Run gitleaks
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
